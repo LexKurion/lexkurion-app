@@ -22,8 +22,8 @@
   },
   "dependencies": {
     "@lexkurion/edgeflag": "^0.1.2",
-    "@lexkurion/hookvault": "file:vendor/lexkurion-hookvault-0.1.1.tgz",
-    "@lexkurion/mcp-safeproxy": "file:vendor/lexkurion-mcp-safeproxy-0.1.1.tgz",
+    "@lexkurion/hookvault": "^0.1.2",
+    "@lexkurion/mcp-safeproxy": "^0.1.2",
     "@lexkurion/pg-deploycheck": "^0.1.2",
     "@lexkurion/tracegate": "^0.1.1"
   },
