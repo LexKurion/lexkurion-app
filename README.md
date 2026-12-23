@@ -2,7 +2,7 @@
 
 One GitHub App that checks pull requests with the LexKurion open-source developer tools. Install it once. There is no workflow file to write.
 
-> **Status:** not open for installation yet. The code is tested, and the hosted App is being set up.
+**[Install the LexKurion App](https://github.com/apps/lexkurion)**
 
 Each tool runs only when a pull request changes a file it knows, and reports its own check with notes on the changed files.
 
