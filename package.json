@@ -1,0 +1,35 @@
+{
+  "name": "lexkurion-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One GitHub App for the LexKurion open-source developer tools. It checks pull requests and reports each tool as its own check.",
+  "type": "module",
+  "license": "MIT",
+  "author": "LexKurion <contact@lexkurion.com>",
+  "homepage": "https://lexkurion.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LexKurion/lexkurion-app.git"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "register": "node ./scripts/register.ts"
+  },
+  "dependencies": {
+    "@lexkurion/edgeflag": "^0.1.2",
+    "@lexkurion/hookvault": "file:vendor/lexkurion-hookvault-0.1.1.tgz",
+    "@lexkurion/mcp-safeproxy": "file:vendor/lexkurion-mcp-safeproxy-0.1.1.tgz",
+    "@lexkurion/pg-deploycheck": "^0.1.2",
+    "@lexkurion/tracegate": "^0.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

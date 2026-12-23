@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lexkurion-app",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-01-01",
+  // Some of the tools' packages import Node modules.
+  "compatibility_flags": ["nodejs_compat"],
+  "routes": [{ "pattern": "app.lexkurion.com", "custom_domain": true }],
+  "workers_dev": false,
+  "observability": { "enabled": true }
+}
