@@ -1,4 +1,18 @@
-# LexKurion App
+<p align="center">
+  <img src="https://raw.githubusercontent.com/LexKurion/.github/main/assets/icons/lexkurion-app.svg" width="76" height="76" alt="LexKurion App icon" />
+</p>
+
+<h1 align="center">LexKurion App</h1>
+
+<p align="center">One unified GitHub App checking pull requests with the LexKurion open-source suite.</p>
+
+<p align="center">
+  <a href="https://github.com/LexKurion/lexkurion-app/actions/workflows/ci.yml"><img src="https://github.com/LexKurion/lexkurion-app/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981?style=flat-square" alt="MIT License" /></a>
+  <a href="https://github.com/sponsors/lexkurion"><img src="https://img.shields.io/badge/Sponsor-LexKurion-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor LexKurion" /></a>
+</p>
+
+---
 
 One GitHub App that checks pull requests with the LexKurion open-source developer tools. Install it once. There is no workflow file to write.
 
@@ -79,3 +93,12 @@ Open an [issue](https://github.com/LexKurion/lexkurion-app/issues) or write to c
 ## License
 
 MIT
+
+---
+
+## Part of the LexKurion Open-Source Suite
+
+Built by **[LexKurion Technology](https://lexkurion.com)** — zero-dependency, MIT-licensed production infrastructure.
+
+- Browse all 12 tools: **[github.com/LexKurion](https://github.com/LexKurion)** · **[lexkurion.com/open-source.html](https://lexkurion.com/open-source.html)**
+- Back ongoing maintenance: **[GitHub Sponsors](https://github.com/sponsors/lexkurion)**
