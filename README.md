@@ -27,6 +27,10 @@ Each tool runs only when a pull request changes a file it knows, and reports its
 | [edgeflag](https://github.com/LexKurion/edgeflag) | `flags.json` | Invalid flags and risky changes, compared with the base branch |
 | [hookvault](https://github.com/LexKurion/hookvault) | `hookvault.json` | Invalid settings and secrets written in the file |
 | [tracegate](https://github.com/LexKurion/tracegate) | `tracegate.config.json` and `traces/*.json` | AI agent runs that break your rules or got worse |
+| [promptleak](https://github.com/LexKurion/promptleak) | Text, prompts, configs & source files | Leaked credentials, private keys & JWTs (values redacted) |
+| [mcptrim](https://github.com/LexKurion/mcptrim) | MCP config files | Startup token overhead above 12,000 tokens |
+| [deployguard-ai](https://github.com/LexKurion/deployguard-ai) | Workflows, Dockerfiles, Wrangler & Terraform | `write-all` permissions, `pull_request_target`, `:latest`, destructive SQL |
+| [skillcrate](https://github.com/LexKurion/skillcrate) | `**/SKILL.md` agent skill files | Missing YAML frontmatter & machine-specific local paths |
 
 ## Results
 
@@ -100,5 +104,6 @@ MIT
 
 Built by **[LexKurion Technology](https://lexkurion.com)** — zero-dependency, MIT-licensed production infrastructure.
 
-- Browse all 12 tools: **[github.com/LexKurion](https://github.com/LexKurion)** · **[lexkurion.com/open-source.html](https://lexkurion.com/open-source.html)**
+- Browse all 18 tools: **[github.com/LexKurion](https://github.com/LexKurion)** · **[lexkurion.com/open-source.html](https://lexkurion.com/open-source.html)**
+- Live zero-server workbench: **[lexkurion.com/lab.html](https://lexkurion.com/lab.html)**
 - Back ongoing maintenance: **[GitHub Sponsors](https://github.com/sponsors/lexkurion)**

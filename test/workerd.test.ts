@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { it } from "node:test";
 import { setTimeout as sleep } from "node:timers/promises";
+import { TOOLS } from "../src/tools/index.ts";
 import { COMMITTED_SECRETS, pullRequestEvent, RISKY, startFakeGitHub, webhook } from "./fake-github.ts";
 
 /** Node and Cloudflare's runtime differ, above all in cryptography, so run the whole flow there too. */
@@ -32,8 +33,8 @@ it("works in Cloudflare's own runtime", { timeout: 60_000 }, async () => {
 
     assert.equal((await fetch(webhook("pull_request", pullRequestEvent(), origin, "wrong"))).status, 401);
     assert.equal((await fetch(webhook("pull_request", pullRequestEvent(), origin))).status, 202);
-    for (let i = 0; i < 100 && github.checks.length < 5; i++) await sleep(100);
-    assert.equal(github.checks.length, 5, log);
+    for (let i = 0; i < 100 && github.checks.length < TOOLS.length; i++) await sleep(100);
+    assert.equal(github.checks.length, TOOLS.length, log);
     for (const secret of COMMITTED_SECRETS) assert.ok(!JSON.stringify(github.checks).includes(secret));
   } finally {
     wrangler.kill();

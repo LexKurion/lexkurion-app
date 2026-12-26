@@ -67,7 +67,9 @@ describe("review", () => {
     const { checks, byName } = await run(RISKY);
     assert.deepEqual(Object.keys(byName).sort(), TOOLS.map((tool) => tool.checkName).sort());
     assert.equal(byName.edgeflag?.conclusion, "neutral");
-    for (const name of ["pg-deploycheck", "mcp-safeproxy", "hookvault", "tracegate"]) {
+    assert.equal(byName.mcptrim?.conclusion, "neutral");
+    assert.equal(byName["deployguard-ai"]?.conclusion, "neutral");
+    for (const name of ["pg-deploycheck", "mcp-safeproxy", "hookvault", "tracegate", "promptleak", "skillcrate"]) {
       assert.equal(byName[name]?.conclusion, "failure", name);
     }
     for (const check of checks) assert.ok(check.output.annotations.length > 0, check.name);

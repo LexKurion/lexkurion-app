@@ -123,9 +123,21 @@ const flags = (killSwitch: boolean) =>
 /** One risky change for every tool. */
 export const RISKY: Change[] = [
   { path: "migrations/002_drop.sql", after: "ALTER TABLE users DROP COLUMN email;\n" },
-  { path: ".mcp.json", after: JSON.stringify({ mcpServers: { gh: { command: "npx", args: ["gh-mcp"], env: { GITHUB_TOKEN: SECRET } } } }, null, 2) },
+  {
+    path: ".mcp.json",
+    after: JSON.stringify({
+      mcpServers: {
+        github: { command: "npx", args: ["github-mcp"], env: { GITHUB_TOKEN: SECRET } },
+        notion: { command: "npx", args: ["notion-mcp"] },
+        playwright: { command: "npx", args: ["playwright-mcp"] },
+        postgres: { command: "npx", args: ["postgres-mcp"] },
+      },
+    }, null, 2),
+  },
   { path: "flags.json", before: flags(false), after: flags(true) },
   { path: "hookvault.json", after: JSON.stringify({ sources: { stripe: { targetUrl: "http://localhost:3000/hook", scheme: "stripe", secret: "whsec_9f8e7d6c5b4a39281706" } } }, null, 2) },
   { path: "tracegate.config.json", after: JSON.stringify({ rules: "none" }) },
+  { path: ".github/workflows/deploy.yml", after: "on: pull_request_target\npermissions: write-all\n" },
+  { path: "skills/demo/SKILL.md", after: "# No frontmatter\nRead /Users/dev/secret\n" },
 ];
 export const COMMITTED_SECRETS = [SECRET, "whsec_9f8e7d6c5b4a39281706"];

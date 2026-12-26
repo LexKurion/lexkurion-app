@@ -1,6 +1,6 @@
 {
   "name": "lexkurion-app",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "One GitHub App for the LexKurion open-source developer tools. It checks pull requests and reports each tool as its own check.",
   "type": "module",
