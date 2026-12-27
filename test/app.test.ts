@@ -160,3 +160,41 @@ describe("hookvault", () => {
     assert.equal((await run([{ path: "hookvault.json", after }])).byName.hookvault?.conclusion, "success");
   });
 });
+
+describe("promptleak and deployguard-ai", () => {
+  const workflow = (after: string) => run([{ path: ".github/workflows/ci.yml", after }]);
+
+  it("report success for a clean file", async () => {
+    const { byName } = await run([{ path: "prompts/a.md", after: "hello" }]);
+    assert.equal(byName.promptleak?.conclusion, "success");
+    assert.equal((await workflow("on: push\n")).byName["deployguard-ai"]?.conclusion, "success");
+  });
+
+  it("find pull_request_target in every trigger form", async () => {
+    for (const on of [
+      "on: pull_request_target",
+      "on: [push, pull_request_target]",
+      "on: [push,\n  pull_request_target]",
+      '"on": { pull_request_target: {} }',
+      "on:\n  pull_request_target:",
+      "on:\n  - push\n  - pull_request_target # forks",
+    ]) {
+      assert.equal((await workflow(`${on}\n`)).byName["deployguard-ai"]?.conclusion, "neutral", on);
+    }
+  });
+
+  it("ignore the words in comments and scripts", async () => {
+    const after = [
+      "on: push # not pull_request_target",
+      "# on: pull_request_target",
+      "jobs:",
+      "  a:",
+      "    if: github.event_name != 'pull_request_target'",
+      "    steps:",
+      "      - run: echo pull_request_target",
+      "      - run: |",
+      "          echo on: pull_request_target",
+    ].join("\n");
+    assert.equal((await workflow(after)).byName["deployguard-ai"]?.conclusion, "success");
+  });
+});

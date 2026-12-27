@@ -31,6 +31,6 @@ export const promptleak: Tool = {
         }
       }
     }
-    return findings.length ? findings : null;
+    return findings;
   },
 };
