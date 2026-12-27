@@ -2,6 +2,9 @@ import type { Finding, Tool } from "../tool.ts";
 
 const DEPLOY_PATH = /(?:^\.github\/workflows\/.*\.ya?ml$|(?:^|\/)Dockerfile(?:\.[^/]+)?$|(?:^|\/)wrangler\.(?:jsonc?|toml)$|\.tf$)/i;
 
+/** pull_request_target as a trigger: a key, a list item, or written after "on:". Not text inside a script. */
+const PR_TARGET = /^\s*pull_request_target\s*(?:[:,\]}]|$)|^\s*-\s*["']?pull_request_target["']?\s*$|^["']?on["']?\s*:.*\bpull_request_target\b/;
+
 export const deployguardAi: Tool = {
   id: "deployguard-ai",
   checkName: "deployguard-ai",
@@ -23,7 +26,7 @@ export const deployguardAi: Tool = {
           message: "Workflow grants `permissions: write-all`. Scope GITHUB_TOKEN permissions to least privilege.",
         });
       }
-      if (isWorkflow && /^\s*pull_request_target\b/i.test(line)) {
+      if (isWorkflow && PR_TARGET.test(line.replace(/(^|\s)#.*$/, ""))) {
         findings.push({
           line: i + 1,
           severity: "warning",
@@ -48,6 +51,6 @@ export const deployguardAi: Tool = {
         });
       }
     }
-    return findings.length ? findings : null;
+    return findings;
   },
 };

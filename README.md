@@ -27,7 +27,7 @@ Each tool runs only when a pull request changes a file it knows, and reports its
 | [edgeflag](https://github.com/LexKurion/edgeflag) | `flags.json` | Invalid flags and risky changes, compared with the base branch |
 | [hookvault](https://github.com/LexKurion/hookvault) | `hookvault.json` | Invalid settings and secrets written in the file |
 | [tracegate](https://github.com/LexKurion/tracegate) | `tracegate.config.json` and `traces/*.json` | AI agent runs that break your rules or got worse |
-| [promptleak](https://github.com/LexKurion/promptleak) | Text, prompts, configs & source files | Leaked credentials, private keys & JWTs (values redacted) |
+| [promptleak](https://github.com/LexKurion/promptleak) | `.env*` files, files in `prompts/` or `transcripts/`, `.jsonl` files and JSON files with `mcp` in their path, such as `.mcp.json` | Leaked credentials, private keys & JWTs (values redacted) |
 | [mcptrim](https://github.com/LexKurion/mcptrim) | MCP config files | Startup token overhead above 12,000 tokens |
 | [deployguard-ai](https://github.com/LexKurion/deployguard-ai) | Workflows, Dockerfiles, Wrangler & Terraform | `write-all` permissions, `pull_request_target`, `:latest`, destructive SQL |
 | [skillcrate](https://github.com/LexKurion/skillcrate) | `**/SKILL.md` agent skill files | Missing YAML frontmatter & machine-specific local paths |
@@ -61,7 +61,7 @@ The App cannot change your code. See [PRIVACY.md](PRIVACY.md) for what happens t
 ## Known limits
 
 - GitHub lists the first 300 changed files of a pull request. The App says so when it reaches that limit.
-- The App reads up to 43 files per pull request, and files of up to 1 MB. It names the files it did not check.
+- The App reads up to 39 files per pull request, and files of up to 1 MB. It names the files it did not check.
 - GitHub's "Re-run" button does nothing on pull requests from forks. Push a commit instead.
 - hookvault's server and mcp-safeproxy's firewall keep running next to your own software, so they are not part of the App. The App checks their config files.
 
